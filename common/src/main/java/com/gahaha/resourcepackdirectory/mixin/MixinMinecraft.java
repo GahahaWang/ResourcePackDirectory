@@ -61,7 +61,6 @@ public class MixinMinecraft {
 
     @Redirect(method = "<init>(Lnet/minecraft/client/main/GameConfig;)V", at = @At(value = "INVOKE", target = "Ljava/io/File;toPath()Ljava/nio/file/Path;", ordinal = 0))
     private Path rpd(File instance) {
-        //ConfigManager.Config.d4 = instance.toPath().toString();
         PathChangeEvent.setModifier(this::setResourcePackDirectory);
         return Path.of(ConfigManager.getResourcepackdirectory());
     }
