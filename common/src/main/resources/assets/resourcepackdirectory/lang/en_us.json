@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "Change Resource Pack Folder",
+    "resourcepackdirectory.button.reset_folder": "Reset to Default",
+    "resourcepackdirectory.message.folder_changed": "Resource pack folder changed to: %s",
+    "resourcepackdirectory.message.error": "Error occurred: %s",
+    "resourcepackdirectory.message.folder_opened": "File manager opened, please enter your desired resource pack folder path below",
+    "resourcepackdirectory.message.invalid_path": "Invalid folder path, please ensure the folder exists",
+    "resourcepackdirectory.config.title": "Resource Pack Folder Settings",
+    "resourcepackdirectory.config.description": "Please enter the full path to the resource pack folder",
+    "resourcepackdirectory.config.path": "Folder Path",
+    "resourcepackdirectory.config.confirm": "Confirm",
+    "resourcepackdirectory.config.cancel": "Cancel",
+    "resourcepackdirectory.config.browse": "Open Folder"
+}
