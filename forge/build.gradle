@@ -2,6 +2,7 @@ plugins {
     id 'multiloader-loader'
     id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
     id 'org.spongepowered.mixin' version '0.7-SNAPSHOT'
+    id 'com.github.johnrengelman.shadow' version "7.1.2"
 }
 base {
     archivesName = "${mod_name}-forge-${minecraft_version}"
@@ -72,6 +73,38 @@ dependencies {
 
     // Forge's hack fix
     implementation('net.sf.jopt-simple:jopt-simple:5.0.4') { version { strictly '5.0.4' } }
+
+    // Native File Dialog
+    String nfdVersion = "org.lwjgl:lwjgl-nfd:3.3.3";
+
+    shadow(implementation(nfdVersion) {
+        exclude group: 'org.lwjgl'
+        exclude group: 'org.lwjgl.lwjgl'
+    })
+    shadow(api("org.lwjgl:lwjgl-nfd::natives-macos") {
+        exclude group: 'org.lwjgl'
+        exclude group: 'org.lwjgl.lwjgl'
+    })
+    shadow(api("org.lwjgl:lwjgl-nfd::natives-linux") {
+        exclude group: 'org.lwjgl'
+        exclude group: 'org.lwjgl.lwjgl'
+    })
+    shadow(api("org.lwjgl:lwjgl-nfd::natives-windows") {
+        exclude group: 'org.lwjgl'
+        exclude group: 'org.lwjgl.lwjgl'
+    })
+    shadow(api("org.lwjgl:lwjgl-nfd::natives-macos-arm64") {
+        exclude group: 'org.lwjgl'
+        exclude group: 'org.lwjgl.lwjgl'
+    })
+    shadow(api("org.lwjgl:lwjgl-nfd::natives-linux-arm64") {
+        exclude group: 'org.lwjgl'
+        exclude group: 'org.lwjgl.lwjgl'
+    })
+    shadow(api("org.lwjgl:lwjgl-nfd::natives-windows-arm64") {
+        exclude group: 'org.lwjgl'
+        exclude group: 'org.lwjgl.lwjgl'
+    })
 }
 
 publishing {

@@ -1,6 +1,7 @@
 plugins {
     id 'multiloader-common'
     id 'net.neoforged.moddev'
+    id 'com.github.johnrengelman.shadow' version "7.1.2"
 }
 
 neoForge {
@@ -21,6 +22,38 @@ dependencies {
     // fabric and neoforge both bundle mixinextras, so it is safe to use it in common
     compileOnly group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
     annotationProcessor group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
+
+    // Native File Dialog
+    String nfdVersion = "org.lwjgl:lwjgl-nfd:3.3.3";
+
+    shadow(implementation(nfdVersion) {
+        exclude group: 'org.lwjgl'
+        exclude group: 'org.lwjgl.lwjgl'
+    })
+    shadow(api("org.lwjgl:lwjgl-nfd::natives-macos") {
+        exclude group: 'org.lwjgl'
+        exclude group: 'org.lwjgl.lwjgl'
+    })
+    shadow(api("org.lwjgl:lwjgl-nfd::natives-linux") {
+        exclude group: 'org.lwjgl'
+        exclude group: 'org.lwjgl.lwjgl'
+    })
+    shadow(api("org.lwjgl:lwjgl-nfd::natives-windows") {
+        exclude group: 'org.lwjgl'
+        exclude group: 'org.lwjgl.lwjgl'
+    })
+    shadow(api("org.lwjgl:lwjgl-nfd::natives-macos-arm64") {
+        exclude group: 'org.lwjgl'
+        exclude group: 'org.lwjgl.lwjgl'
+    })
+    shadow(api("org.lwjgl:lwjgl-nfd::natives-linux-arm64") {
+        exclude group: 'org.lwjgl'
+        exclude group: 'org.lwjgl.lwjgl'
+    })
+    shadow(api("org.lwjgl:lwjgl-nfd::natives-windows-arm64") {
+        exclude group: 'org.lwjgl'
+        exclude group: 'org.lwjgl.lwjgl'
+    })
 }
 
 configurations {

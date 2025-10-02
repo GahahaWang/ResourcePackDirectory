@@ -2,22 +2,34 @@ package com.gahaha.resourcepackdirectory.config;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import net.minecraft.client.Minecraft;
 
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.nio.file.Path;
 
 public class ConfigManager {
     private static final String CONFIG_FILE_NAME = "resourcepackdirectory.json";
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path configDir = Path.of("./config/");
-    private static final File configFile = configDir.resolve(CONFIG_FILE_NAME).toFile();
-    private static Config config = new Config();
-    public static final String d4 = "./resourcepacks/";
-    public record Config() {
-        public static String resourcepackdirectory=d4;
+    private static final Path CONFIG_DIR = Minecraft.getInstance().gameDirectory.toPath().resolve("config");
+    private static final File CONFIG_FILE = CONFIG_DIR.resolve(CONFIG_FILE_NAME).toFile();
+
+    public static final String DEFAULT_PATH = Minecraft.getInstance().gameDirectory.toPath().resolve("resourcepacks").toString();
+    private static Config config = new Config(DEFAULT_PATH);
+
+    public static class Config {
+        private String resourcepackdirectory;
+
+        public Config(String resourcepackdirectory) {
+            this.resourcepackdirectory = resourcepackdirectory;
+        }
+
+        public String getResourcepackdirectory() {
+            return resourcepackdirectory;
+        }
+
+        public void setResourcepackdirectory(String resourcepackdirectory) {
+            this.resourcepackdirectory = resourcepackdirectory;
+        }
     }
 
     static {
@@ -25,33 +37,37 @@ public class ConfigManager {
     }
 
     public static String getResourcepackdirectory() {
-        return Config.resourcepackdirectory;
+        return config.getResourcepackdirectory();
     }
-    public static boolean setResourcepackdirectory(String s) {
-        File f = Path.of(s).toFile();
-        if(f.isDirectory() && f.exists()) {
-            Config.resourcepackdirectory = s;
+
+    public static boolean setResourcepackdirectory(String path) {
+        File dir = Path.of(path).toFile();
+        if (dir.exists() && dir.isDirectory()) {
+            config.setResourcepackdirectory(dir.getAbsolutePath());
             save();
             return true;
         }
         return false;
     }
 
-    public static void reset(){
-        Config.resourcepackdirectory = d4;
+    public static void reset() {
+        config.setResourcepackdirectory(DEFAULT_PATH);
         save();
     }
 
     public static void loadConfig() {
-        if (configFile.exists()) {
-            try (FileReader reader = new FileReader(configFile)) {
+        if (CONFIG_FILE.exists()) {
+            try (FileReader reader = new FileReader(CONFIG_FILE)) {
                 Config loadedConfig = GSON.fromJson(reader, Config.class);
-                if (loadedConfig != null) {
+                if (loadedConfig != null && isValidDirectory(loadedConfig.getResourcepackdirectory())) {
                     config = loadedConfig;
+                } else {
+                    reset();
                 }
             } catch (IOException e) {
                 System.err.println("無法載入 ResourcePackFolder 配置: " + e.getMessage());
                 e.printStackTrace();
+                reset();
             }
         } else {
             save();
@@ -60,15 +76,19 @@ public class ConfigManager {
 
     public static void save() {
         try {
-            // 確保配置目錄存在
-            configFile.getParentFile().mkdirs();
-
-            try (FileWriter writer = new FileWriter(configFile)) {
+            CONFIG_FILE.getParentFile().mkdirs();
+            try (FileWriter writer = new FileWriter(CONFIG_FILE)) {
                 GSON.toJson(config, writer);
             }
         } catch (IOException e) {
             System.err.println("無法儲存 ResourcePackFolder 配置: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+
+    private static boolean isValidDirectory(String path) {
+        if (path == null || path.isBlank()) return false;
+        File dir = Path.of(path).toFile();
+        return dir.exists() && dir.isDirectory();
     }
 }

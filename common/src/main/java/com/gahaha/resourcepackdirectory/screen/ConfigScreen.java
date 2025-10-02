@@ -1,7 +1,9 @@
 package com.gahaha.resourcepackdirectory.screen;
 
+import com.gahaha.resourcepackdirectory.AsyncFileDialogs;
 import com.gahaha.resourcepackdirectory.config.ConfigManager;
 import com.gahaha.resourcepackdirectory.event.PathChangeEvent;
+import com.mojang.logging.LogUtils;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -9,14 +11,13 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.util.tinyfd.TinyFileDialogs;
 
 import java.nio.file.Path;
-import static com.gahaha.resourcepackdirectory.config.ConfigManager.Config.resourcepackdirectory;
+
 
 public class ConfigScreen extends Screen{
     private final @Nullable Screen parent;
-    private static String curPath = resourcepackdirectory, newPath;
+    private static String curPath = ConfigManager.getResourcepackdirectory(), newPath;
     private EditBox pathTextField;
 
     public ConfigScreen(@Nullable Screen parent) {
@@ -26,18 +27,18 @@ public class ConfigScreen extends Screen{
 
     @Override
     protected void init() {
-        // 路徑輸入框
+        // 路徑輸入框 - 使用較寬的尺寸以容納更長的路徑
         this.pathTextField = new EditBox(
                 this.font,
-                this.width / 2 - 150,
+                this.width / 2 - 200,
                 this.height / 2 - 20,
-                300,
+                400,
                 20,
 
                 Component.translatable("resourcepackdirectory.config.path")
         );
 
-        this.pathTextField.setMaxLength(200);
+        this.pathTextField.setMaxLength(500); // 增加最大長度限制
         this.pathTextField.setValue(curPath);
         this.addRenderableWidget(this.pathTextField);
 
@@ -45,15 +46,17 @@ public class ConfigScreen extends Screen{
         Button confirmButton = Button.builder(
                 Component.translatable("resourcepackdirectory.config.confirm"),
                 button -> {
-                    if (newPath != null && !newPath.isEmpty()) {
-                        if(ConfigManager.setResourcepackdirectory(newPath)) {
-                            curPath = newPath;
-                            PathChangeEvent.setPath(Path.of(newPath));
+                    String inputPath = this.pathTextField.getValue().trim();
+                    if (!inputPath.isEmpty()) {
+                        if(ConfigManager.setResourcepackdirectory(inputPath)) {
+                            curPath = inputPath;
+                            newPath = inputPath;
+                            PathChangeEvent.setPath(Path.of(inputPath));
                         }
                     }
                     this.minecraft.setScreen(this.parent);
                 }
-        ).pos(this.width / 2 - 155, this.height / 2 + 10).size(100, 20).build();
+        ).pos(this.width / 2 - 205, this.height / 2 + 10).size(100, 20).build();
         this.addRenderableWidget(confirmButton);
 
         // 取消按鈕
@@ -61,9 +64,10 @@ public class ConfigScreen extends Screen{
                 Component.translatable("resourcepackdirectory.config.cancel"),
                 button -> {
                     pathTextField.setValue(curPath);
+                    newPath = null;
                     this.minecraft.setScreen(this.parent);
                 }
-        ).pos(this.width / 2 - 50, this.height / 2 + 10).size(100, 20).build();
+        ).pos(this.width / 2 - 100, this.height / 2 + 10).size(100, 20).build();
         this.addRenderableWidget(cancelButton);
 
 
@@ -72,26 +76,29 @@ public class ConfigScreen extends Screen{
                 Component.translatable("resourcepackdirectory.config.browse"),
                 button -> {
                     try {
-                        newPath = TinyFileDialogs.tinyfd_selectFolderDialog("Select New ResourePack Directory", curPath);
-                        if (newPath != null) {
-                            this.pathTextField.setValue(newPath);
-                        }
+                        AsyncFileDialogs.openFolderDialog(curPath).thenAccept(selectedPath -> {
+                            LogUtils.getLogger().info("selectedPath {}", selectedPath);
+                            if (selectedPath != null && this.minecraft.screen == this ) {
+                                newPath = selectedPath;
+                                this.pathTextField.setValue(selectedPath);
+                            }
+                        });
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
                 }
-        ).pos(this.width / 2 + 55, this.height / 2 + 10).size(100, 20).build();
+        ).pos(this.width / 2 + 5, this.height / 2 + 10).size(100, 20).build();
         this.addRenderableWidget(browseButton);
 
         //重置
         Button resetButton = Button.builder(
                 Component.translatable("resourcepackdirectory.button.reset_folder"),
                 button -> {
-                    pathTextField.setValue(ConfigManager.d4);
-                    newPath = ConfigManager.d4;
+                    pathTextField.setValue(ConfigManager.DEFAULT_PATH);
+                    newPath = ConfigManager.DEFAULT_PATH;
                     ConfigManager.reset();
                 }
-        ).pos(this.width / 2 - 155, this.height / 2 + 35).size(100, 20).build();
+        ).pos(this.width / 2 + 110, this.height / 2 + 10).size(100, 20).build();
 
         this.addRenderableWidget(resetButton);
     }
