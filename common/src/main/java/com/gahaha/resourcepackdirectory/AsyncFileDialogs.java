@@ -14,11 +14,10 @@ public class AsyncFileDialogs {
 
     private static CompletableFuture<String> currentSaveOrOpenFileDialog = null;
     private static final ExecutorService dialogThread = Executors.newSingleThreadExecutor();
-
     public static boolean hasDialog() {
         return currentSaveOrOpenFileDialog != null;
     }
-
+    private static boolean isInit = false;
     public static void Init() {
         if (Minecraft.ON_OSX) {
             // MacOS needs dialogs to be run from the main thread
@@ -26,10 +25,13 @@ public class AsyncFileDialogs {
         } else {
             dialogThread.submit(NativeFileDialog::NFD_Init);
         }
+        isInit=true;
     }
 
     public static CompletableFuture<String> openFolderDialog(String defaultPath) {
         if (hasDialog()) return CompletableFuture.completedFuture(null);
+
+        if(!isInit) Init();
 
         currentSaveOrOpenFileDialog = new CompletableFuture<>();
         CompletableFuture<String> future = currentSaveOrOpenFileDialog;

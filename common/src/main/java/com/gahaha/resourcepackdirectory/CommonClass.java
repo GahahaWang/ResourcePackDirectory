@@ -26,6 +26,5 @@ public class CommonClass {
         if (Services.PLATFORM.isModLoaded("resourcepackdirectory")) {
             Constants.LOG.info("Hello to resourcepackdirectory");
         }
-        AsyncFileDialogs.Init();
     }
 }
