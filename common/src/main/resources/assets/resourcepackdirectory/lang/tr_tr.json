@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "Kaynak Paketi Klasörünü Değiştir",
+    "resourcepackdirectory.button.reset_folder": "Varsayılana Sıfırla",
+    "resourcepackdirectory.message.folder_changed": "Kaynak paketi klasörü şuna değiştirildi: %s",
+    "resourcepackdirectory.message.error": "Hata oluştu: %s",
+    "resourcepackdirectory.message.folder_opened": "Dosya yöneticisi açıldı, lütfen istediğiniz kaynak paketi klasör yolunu aşağıya girin",
+    "resourcepackdirectory.message.invalid_path": "Geçersiz klasör yolu, lütfen klasörün var olduğundan emin olun",
+    "resourcepackdirectory.config.title": "Kaynak Paketi Klasörü Ayarları",
+    "resourcepackdirectory.config.description": "Lütfen kaynak paketi klasörüne tam yolu girin",
+    "resourcepackdirectory.config.path": "Klasör Yolu",
+    "resourcepackdirectory.config.confirm": "Onayla",
+    "resourcepackdirectory.config.cancel": "İptal",
+    "resourcepackdirectory.config.browse": "Klasörü Aç"
+}

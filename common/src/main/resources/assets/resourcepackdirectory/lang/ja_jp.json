@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "リソースパックフォルダを変更",
+    "resourcepackdirectory.button.reset_folder": "デフォルトにリセット",
+    "resourcepackdirectory.message.folder_changed": "リソースパックフォルダが変更されました：%s",
+    "resourcepackdirectory.message.error": "エラーが発生しました：%s",
+    "resourcepackdirectory.message.folder_opened": "ファイルマネージャーが開かれました。下記に希望するリソースパックフォルダのパスを入力してください",
+    "resourcepackdirectory.message.invalid_path": "無効なフォルダパスです。フォルダが存在することを確認してください",
+    "resourcepackdirectory.config.title": "リソースパックフォルダ設定",
+    "resourcepackdirectory.config.description": "リソースパックフォルダの完全なパスを入力してください",
+    "resourcepackdirectory.config.path": "フォルダパス",
+    "resourcepackdirectory.config.confirm": "確認",
+    "resourcepackdirectory.config.cancel": "キャンセル",
+    "resourcepackdirectory.config.browse": "フォルダを開く"
+}

@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "تغییر پوشه بسته‌های منابع",
+    "resourcepackdirectory.button.reset_folder": "بازنشانی به پیش‌فرض",
+    "resourcepackdirectory.message.folder_changed": "پوشه بسته‌های منابع تغییر یافت به: %s",
+    "resourcepackdirectory.message.error": "خطا رخ داد: %s",
+    "resourcepackdirectory.message.folder_opened": "مدیریت فایل باز شد، لطفاً مسیر پوشه بسته‌های منابع مورد نظر را در زیر وارد کنید",
+    "resourcepackdirectory.message.invalid_path": "مسیر پوشه نامعتبر، لطفاً اطمینان حاصل کنید که پوشه وجود دارد",
+    "resourcepackdirectory.config.title": "تنظیمات پوشه بسته‌های منابع",
+    "resourcepackdirectory.config.description": "لطفاً مسیر کامل پوشه بسته‌های منابع را وارد کنید",
+    "resourcepackdirectory.config.path": "مسیر پوشه",
+    "resourcepackdirectory.config.confirm": "تأیید",
+    "resourcepackdirectory.config.cancel": "لغو",
+    "resourcepackdirectory.config.browse": "باز کردن پوشه"
+}

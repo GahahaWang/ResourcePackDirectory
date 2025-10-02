@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "리소스 팩 폴더 변경",
+    "resourcepackdirectory.button.reset_folder": "기본값으로 재설정",
+    "resourcepackdirectory.message.folder_changed": "리소스 팩 폴더가 다음으로 변경됨: %s",
+    "resourcepackdirectory.message.error": "오류 발생: %s",
+    "resourcepackdirectory.message.folder_opened": "파일 관리자가 열렸습니다. 아래에 원하는 리소스 팩 폴더 경로를 입력하세요",
+    "resourcepackdirectory.message.invalid_path": "잘못된 폴더 경로입니다. 폴더가 존재하는지 확인하세요",
+    "resourcepackdirectory.config.title": "리소스 팩 폴더 설정",
+    "resourcepackdirectory.config.description": "리소스 팩 폴더의 전체 경로를 입력하세요",
+    "resourcepackdirectory.config.path": "폴더 경로",
+    "resourcepackdirectory.config.confirm": "확인",
+    "resourcepackdirectory.config.cancel": "취소",
+    "resourcepackdirectory.config.browse": "폴더 열기"
+}

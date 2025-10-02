@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "Змінити Папку Ресурс-паків",
+    "resourcepackdirectory.button.reset_folder": "Скинути до Стандартного",
+    "resourcepackdirectory.message.folder_changed": "Папку ресурс-паків змінено на: %s",
+    "resourcepackdirectory.message.error": "Сталася помилка: %s",
+    "resourcepackdirectory.message.folder_opened": "Файловий провідник відкрито, будь ласка, введіть бажаний шлях до папки ресурс-паків нижче",
+    "resourcepackdirectory.message.invalid_path": "Неправильний шлях до папки, будь ласка, переконайтеся, що папка існує",
+    "resourcepackdirectory.config.title": "Налаштування Папки Ресурс-паків",
+    "resourcepackdirectory.config.description": "Будь ласка, введіть повний шлях до папки ресурс-паків",
+    "resourcepackdirectory.config.path": "Шлях до Папки",
+    "resourcepackdirectory.config.confirm": "Підтвердити",
+    "resourcepackdirectory.config.cancel": "Скасувати",
+    "resourcepackdirectory.config.browse": "Відкрити Папку"
+}

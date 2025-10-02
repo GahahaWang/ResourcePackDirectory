@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "更改资源包文件夹",
+    "resourcepackdirectory.button.reset_folder": "重置为默认",
+    "resourcepackdirectory.message.folder_changed": "资源包文件夹已更改为：%s",
+    "resourcepackdirectory.message.error": "发生错误：%s",
+    "resourcepackdirectory.message.folder_opened": "文件管理器已打开，请在下方输入您想要的资源包文件夹路径",
+    "resourcepackdirectory.message.invalid_path": "无效的文件夹路径，请确保文件夹存在",
+    "resourcepackdirectory.config.title": "资源包文件夹设置",
+    "resourcepackdirectory.config.description": "请输入资源包文件夹的完整路径",
+    "resourcepackdirectory.config.path": "文件夹路径",
+    "resourcepackdirectory.config.confirm": "确认",
+    "resourcepackdirectory.config.cancel": "取消",
+    "resourcepackdirectory.config.browse": "打开文件夹"
+}

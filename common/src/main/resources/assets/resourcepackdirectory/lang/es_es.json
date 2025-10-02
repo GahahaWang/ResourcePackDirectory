@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "Cambiar Carpeta de Paquetes de Recursos",
+    "resourcepackdirectory.button.reset_folder": "Restablecer por Defecto",
+    "resourcepackdirectory.message.folder_changed": "Carpeta de paquetes de recursos cambiada a: %s",
+    "resourcepackdirectory.message.error": "Error ocurrido: %s",
+    "resourcepackdirectory.message.folder_opened": "Explorador de archivos abierto, por favor ingrese la ruta de la carpeta de paquetes de recursos deseada a continuación",
+    "resourcepackdirectory.message.invalid_path": "Ruta de carpeta inválida, por favor asegúrese de que la carpeta existe",
+    "resourcepackdirectory.config.title": "Configuración de Carpeta de Paquetes de Recursos",
+    "resourcepackdirectory.config.description": "Por favor ingrese la ruta completa a la carpeta de paquetes de recursos",
+    "resourcepackdirectory.config.path": "Ruta de Carpeta",
+    "resourcepackdirectory.config.confirm": "Confirmar",
+    "resourcepackdirectory.config.cancel": "Cancelar",
+    "resourcepackdirectory.config.browse": "Abrir Carpeta"
+}

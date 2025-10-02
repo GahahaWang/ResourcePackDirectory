@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "Erőforráscsomag Mappa Módosítása",
+    "resourcepackdirectory.button.reset_folder": "Visszaállítás Alapértelmezettre",
+    "resourcepackdirectory.message.folder_changed": "Erőforráscsomag mappa módosítva: %s",
+    "resourcepackdirectory.message.error": "Hiba történt: %s",
+    "resourcepackdirectory.message.folder_opened": "Fájlkezelő megnyitva, kérjük adja meg a kívánt erőforráscsomag mappa útvonalát alább",
+    "resourcepackdirectory.message.invalid_path": "Érvénytelen mappa útvonal, kérjük győződjön meg róla, hogy a mappa létezik",
+    "resourcepackdirectory.config.title": "Erőforráscsomag Mappa Beállítások",
+    "resourcepackdirectory.config.description": "Kérjük adja meg a teljes útvonalat az erőforráscsomag mappához",
+    "resourcepackdirectory.config.path": "Mappa Útvonal",
+    "resourcepackdirectory.config.confirm": "Megerősítés",
+    "resourcepackdirectory.config.cancel": "Mégse",
+    "resourcepackdirectory.config.browse": "Mappa Megnyitása"
+}

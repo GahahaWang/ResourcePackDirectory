@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "Zmeniť Priečinok Resource Packov",
+    "resourcepackdirectory.button.reset_folder": "Obnoviť na Predvolené",
+    "resourcepackdirectory.message.folder_changed": "Priečinok resource packov zmenený na: %s",
+    "resourcepackdirectory.message.error": "Nastala chyba: %s",
+    "resourcepackdirectory.message.folder_opened": "Správca súborov otvorený, prosím zadajte požadovanú cestu k priečinku resource packov nižšie",
+    "resourcepackdirectory.message.invalid_path": "Neplatná cesta k priečinku, prosím uistite sa, že priečinok existuje",
+    "resourcepackdirectory.config.title": "Nastavenia Priečinka Resource Packov",
+    "resourcepackdirectory.config.description": "Prosím zadajte úplnú cestu k priečinku resource packov",
+    "resourcepackdirectory.config.path": "Cesta k Priečinku",
+    "resourcepackdirectory.config.confirm": "Potvrdiť",
+    "resourcepackdirectory.config.cancel": "Zrušiť",
+    "resourcepackdirectory.config.browse": "Otvoriť Priečinok"
+}

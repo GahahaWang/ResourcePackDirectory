@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "เปลี่ยนโฟลเดอร์แพ็คทรัพยากร",
+    "resourcepackdirectory.button.reset_folder": "รีเซ็ตเป็นค่าเริ่มต้น",
+    "resourcepackdirectory.message.folder_changed": "โฟลเดอร์แพ็คทรัพยากรเปลี่ยนเป็น: %s",
+    "resourcepackdirectory.message.error": "เกิดข้อผิดพลาด: %s",
+    "resourcepackdirectory.message.folder_opened": "เปิดตัวจัดการไฟล์แล้ว กรุณาใส่เส้นทางโฟลเดอร์แพ็คทรัพยากรที่ต้องการด้านล่าง",
+    "resourcepackdirectory.message.invalid_path": "เส้นทางโฟลเดอร์ไม่ถูกต้อง กรุณาตรวจสอบให้แน่ใจว่าโฟลเดอร์มีอยู่จริง",
+    "resourcepackdirectory.config.title": "การตั้งค่าโฟลเดอร์แพ็คทรัพยากร",
+    "resourcepackdirectory.config.description": "กรุณาใส่เส้นทางเต็มไปยังโฟลเดอร์แพ็คทรัพยากร",
+    "resourcepackdirectory.config.path": "เส้นทางโฟลเดอร์",
+    "resourcepackdirectory.config.confirm": "ยืนยัน",
+    "resourcepackdirectory.config.cancel": "ยกเลิก",
+    "resourcepackdirectory.config.browse": "เปิดโฟลเดอร์"
+}

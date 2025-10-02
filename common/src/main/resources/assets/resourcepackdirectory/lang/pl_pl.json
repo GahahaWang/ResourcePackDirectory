@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "Zmień Folder Pakietów Zasobów",
+    "resourcepackdirectory.button.reset_folder": "Resetuj do Domyślnego",
+    "resourcepackdirectory.message.folder_changed": "Folder pakietów zasobów zmieniony na: %s",
+    "resourcepackdirectory.message.error": "Wystąpił błąd: %s",
+    "resourcepackdirectory.message.folder_opened": "Eksplorator plików otwarty, proszę wprowadzić ścieżkę do żądanego folderu pakietów zasobów poniżej",
+    "resourcepackdirectory.message.invalid_path": "Nieprawidłowa ścieżka folderu, proszę upewnić się, że folder istnieje",
+    "resourcepackdirectory.config.title": "Ustawienia Folderu Pakietów Zasobów",
+    "resourcepackdirectory.config.description": "Proszę wprowadzić pełną ścieżkę do folderu pakietów zasobów",
+    "resourcepackdirectory.config.path": "Ścieżka Folderu",
+    "resourcepackdirectory.config.confirm": "Potwierdź",
+    "resourcepackdirectory.config.cancel": "Anuluj",
+    "resourcepackdirectory.config.browse": "Otwórz Folder"
+}

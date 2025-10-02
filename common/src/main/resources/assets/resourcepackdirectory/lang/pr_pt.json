@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "Arrr! Change ye Resource Pack Folder",
+    "resourcepackdirectory.button.reset_folder": "Reset to Default, ye scurvy dog",
+    "resourcepackdirectory.message.folder_changed": "Resource pack folder be changed to: %s, arrr!",
+    "resourcepackdirectory.message.error": "Error occurred, ye landlubber: %s",
+    "resourcepackdirectory.message.folder_opened": "File manager be opened, please enter yer desired resource pack folder path below, matey",
+    "resourcepackdirectory.message.invalid_path": "Invalid folder path, make sure the folder exists, ye scallywag",
+    "resourcepackdirectory.config.title": "Resource Pack Folder Settings, arrr!",
+    "resourcepackdirectory.config.description": "Please enter the full path to the resource pack folder, ye savvy sailor",
+    "resourcepackdirectory.config.path": "Folder Path, matey",
+    "resourcepackdirectory.config.confirm": "Confirm, arrr!",
+    "resourcepackdirectory.config.cancel": "Cancel, ye coward",
+    "resourcepackdirectory.config.browse": "Open Folder, yo ho ho!"
+}

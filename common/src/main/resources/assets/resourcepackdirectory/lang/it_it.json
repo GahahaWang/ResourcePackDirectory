@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "Cambia Cartella Pacchetti Risorse",
+    "resourcepackdirectory.button.reset_folder": "Ripristina Predefinito",
+    "resourcepackdirectory.message.folder_changed": "Cartella pacchetti risorse cambiata in: %s",
+    "resourcepackdirectory.message.error": "Errore verificato: %s",
+    "resourcepackdirectory.message.folder_opened": "Esplora file aperto, per favore inserisci il percorso della cartella pacchetti risorse desiderata qui sotto",
+    "resourcepackdirectory.message.invalid_path": "Percorso cartella non valido, per favore assicurati che la cartella esista",
+    "resourcepackdirectory.config.title": "Impostazioni Cartella Pacchetti Risorse",
+    "resourcepackdirectory.config.description": "Per favore inserisci il percorso completo alla cartella pacchetti risorse",
+    "resourcepackdirectory.config.path": "Percorso Cartella",
+    "resourcepackdirectory.config.confirm": "Conferma",
+    "resourcepackdirectory.config.cancel": "Annulla",
+    "resourcepackdirectory.config.browse": "Apri Cartella"
+}

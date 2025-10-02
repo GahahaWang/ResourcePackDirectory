@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "Vaihda Resurssipaketin Kansiota",
+    "resourcepackdirectory.button.reset_folder": "Palauta Oletukseen",
+    "resourcepackdirectory.message.folder_changed": "Resurssipaketin kansio vaihdettu: %s",
+    "resourcepackdirectory.message.error": "Tapahtui virhe: %s",
+    "resourcepackdirectory.message.folder_opened": "Tiedostonhallinta avattu, syötä haluttu resurssipaketin kansion polku alle",
+    "resourcepackdirectory.message.invalid_path": "Virheellinen kansion polku, varmista että kansio on olemassa",
+    "resourcepackdirectory.config.title": "Resurssipaketin Kansion Asetukset",
+    "resourcepackdirectory.config.description": "Syötä täydellinen polku resurssipaketin kansioon",
+    "resourcepackdirectory.config.path": "Kansion Polku",
+    "resourcepackdirectory.config.confirm": "Vahvista",
+    "resourcepackdirectory.config.cancel": "Peruuta",
+    "resourcepackdirectory.config.browse": "Avaa Kansio"
+}

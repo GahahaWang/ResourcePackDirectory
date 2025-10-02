@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "ɹǝploℲ ʞɔɐԀ ǝɔɹnosǝᴚ ǝƃuɐɥɔ",
+    "resourcepackdirectory.button.reset_folder": "ʇlnɐɟǝp oʇ ʇǝsǝᴚ",
+    "resourcepackdirectory.message.folder_changed": "s% :oʇ pǝƃuɐɥɔ ɹǝploɟ ʞɔɐd ǝɔɹnosǝᴚ",
+    "resourcepackdirectory.message.error": "s% :pǝɹɹnɔɔo ɹoɹɹƎ",
+    "resourcepackdirectory.message.folder_opened": "ʍolǝq ɥʇɐd ɹǝploɟ ʞɔɐd ǝɔɹnosǝɹ pǝɹısǝp ɹnoʎ ɹǝʇuǝ ǝsɐǝld 'pǝuǝdo ɹǝƃɐuɐɯ ǝlıℲ",
+    "resourcepackdirectory.message.invalid_path": "sʇsıxǝ ɹǝploɟ ǝɥʇ ǝɹnsuǝ ǝsɐǝld 'ɥʇɐd ɹǝploɟ pılɐʌuI",
+    "resourcepackdirectory.config.title": "sƃuıʇʇǝS ɹǝploℲ ʞɔɐԀ ǝɔɹnosǝᴚ",
+    "resourcepackdirectory.config.description": "ɹǝploɟ ʞɔɐd ǝɔɹnosǝɹ ǝɥʇ oʇ ɥʇɐd llnɟ ǝɥʇ ɹǝʇuǝ ǝsɐǝlԀ",
+    "resourcepackdirectory.config.path": "ɥʇɐԀ ɹǝploℲ",
+    "resourcepackdirectory.config.confirm": "ɯɹıɟuoƆ",
+    "resourcepackdirectory.config.cancel": "lǝɔuɐƆ",
+    "resourcepackdirectory.config.browse": "ɹǝploℲ uǝdO"
+}

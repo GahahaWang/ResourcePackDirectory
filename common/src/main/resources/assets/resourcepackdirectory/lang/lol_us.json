@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "changez da resrce pak foldr lol",
+    "resourcepackdirectory.button.reset_folder": "resetz 2 defalt lol",
+    "resourcepackdirectory.message.folder_changed": "resrce pak foldr changd 2: %s lol",
+    "resourcepackdirectory.message.error": "error hapnd: %s lol",
+    "resourcepackdirectory.message.folder_opened": "file manegr opnd, plz entr ur desird resrce pak foldr path below lol",
+    "resourcepackdirectory.message.invalid_path": "invlid foldr path, plz mak sur da foldr existz lol",
+    "resourcepackdirectory.config.title": "Resrce Pak Foldr Setinz lol",
+    "resourcepackdirectory.config.description": "plz entr da ful path 2 da resrce pak foldr lol",
+    "resourcepackdirectory.config.path": "Foldr Path lol",
+    "resourcepackdirectory.config.confirm": "Conferm lol",
+    "resourcepackdirectory.config.cancel": "Cansel lol",
+    "resourcepackdirectory.config.browse": "Opn Foldr lol"
+}

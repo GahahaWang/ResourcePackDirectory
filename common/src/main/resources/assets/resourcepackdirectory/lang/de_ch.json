@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "Ressourcenpaket-Ordner Ändere",
+    "resourcepackdirectory.button.reset_folder": "Uf Standard Zrugsetze",
+    "resourcepackdirectory.message.folder_changed": "Ressourcenpaket-Ordner gänderet zu: %s",
+    "resourcepackdirectory.message.error": "Fähler ufträte: %s",
+    "resourcepackdirectory.message.folder_opened": "Datei-Explorer gööffnet, bitte gäb de gwünschti Ressourcenpaket-Ordnerpfad une y",
+    "resourcepackdirectory.message.invalid_path": "Ungültige Ordnerpfad, bitte stell sicher, dass de Ordner existiert",
+    "resourcepackdirectory.config.title": "Ressourcenpaket-Ordner Ystellige",
+    "resourcepackdirectory.config.description": "Bitte gäb de vollständigi Pfad zum Ressourcenpaket-Ordner y",
+    "resourcepackdirectory.config.path": "Ordnerpfad",
+    "resourcepackdirectory.config.confirm": "Bestätige",
+    "resourcepackdirectory.config.cancel": "Abbräche",
+    "resourcepackdirectory.config.browse": "Ordner Öffne"
+}

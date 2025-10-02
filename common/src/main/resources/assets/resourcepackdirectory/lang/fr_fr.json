@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "Changer le Dossier de Packs de Ressources",
+    "resourcepackdirectory.button.reset_folder": "Remettre par Défaut",
+    "resourcepackdirectory.message.folder_changed": "Dossier de packs de ressources changé vers : %s",
+    "resourcepackdirectory.message.error": "Erreur survenue : %s",
+    "resourcepackdirectory.message.folder_opened": "Explorateur de fichiers ouvert, veuillez entrer le chemin du dossier de packs de ressources désiré ci-dessous",
+    "resourcepackdirectory.message.invalid_path": "Chemin de dossier invalide, veuillez vous assurer que le dossier existe",
+    "resourcepackdirectory.config.title": "Paramètres du Dossier de Packs de Ressources",
+    "resourcepackdirectory.config.description": "Veuillez entrer le chemin complet vers le dossier de packs de ressources",
+    "resourcepackdirectory.config.path": "Chemin du Dossier",
+    "resourcepackdirectory.config.confirm": "Confirmer",
+    "resourcepackdirectory.config.cancel": "Annuler",
+    "resourcepackdirectory.config.browse": "Ouvrir le Dossier"
+}

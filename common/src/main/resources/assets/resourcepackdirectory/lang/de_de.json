@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "Ressourcenpaket-Ordner Ändern",
+    "resourcepackdirectory.button.reset_folder": "Auf Standard Zurücksetzen",
+    "resourcepackdirectory.message.folder_changed": "Ressourcenpaket-Ordner geändert zu: %s",
+    "resourcepackdirectory.message.error": "Fehler aufgetreten: %s",
+    "resourcepackdirectory.message.folder_opened": "Datei-Explorer geöffnet, bitte geben Sie unten den gewünschten Ressourcenpaket-Ordnerpfad ein",
+    "resourcepackdirectory.message.invalid_path": "Ungültiger Ordnerpfad, bitte stellen Sie sicher, dass der Ordner existiert",
+    "resourcepackdirectory.config.title": "Ressourcenpaket-Ordner Einstellungen",
+    "resourcepackdirectory.config.description": "Bitte geben Sie den vollständigen Pfad zum Ressourcenpaket-Ordner ein",
+    "resourcepackdirectory.config.path": "Ordnerpfad",
+    "resourcepackdirectory.config.confirm": "Bestätigen",
+    "resourcepackdirectory.config.cancel": "Abbrechen",
+    "resourcepackdirectory.config.browse": "Ordner Öffnen"
+}

@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "Изменить Папку Ресурс-паков",
+    "resourcepackdirectory.button.reset_folder": "Сбросить к По умолчанию",
+    "resourcepackdirectory.message.folder_changed": "Папка ресурс-паков изменена на: %s",
+    "resourcepackdirectory.message.error": "Произошла ошибка: %s",
+    "resourcepackdirectory.message.folder_opened": "Файловый проводник открыт, пожалуйста, введите желаемый путь к папке ресурс-паков ниже",
+    "resourcepackdirectory.message.invalid_path": "Неверный путь к папке, пожалуйста, убедитесь, что папка существует",
+    "resourcepackdirectory.config.title": "Настройки Папки Ресурс-паков",
+    "resourcepackdirectory.config.description": "Пожалуйста, введите полный путь к папке ресурс-паков",
+    "resourcepackdirectory.config.path": "Путь к Папке",
+    "resourcepackdirectory.config.confirm": "Подтвердить",
+    "resourcepackdirectory.config.cancel": "Отмена",
+    "resourcepackdirectory.config.browse": "Открыть Папку"
+}

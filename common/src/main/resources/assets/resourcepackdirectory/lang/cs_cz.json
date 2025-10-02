@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "Změnit Složku Resource Packů",
+    "resourcepackdirectory.button.reset_folder": "Obnovit na Výchozí",
+    "resourcepackdirectory.message.folder_changed": "Složka resource packů změněna na: %s",
+    "resourcepackdirectory.message.error": "Nastala chyba: %s",
+    "resourcepackdirectory.message.folder_opened": "Správce souborů otevřen, prosím zadejte požadovanou cestu ke složce resource packů níže",
+    "resourcepackdirectory.message.invalid_path": "Neplatná cesta ke složce, prosím ujistěte se, že složka existuje",
+    "resourcepackdirectory.config.title": "Nastavení Složky Resource Packů",
+    "resourcepackdirectory.config.description": "Prosím zadejte úplnou cestu ke složce resource packů",
+    "resourcepackdirectory.config.path": "Cesta ke Složce",
+    "resourcepackdirectory.config.confirm": "Potvrdit",
+    "resourcepackdirectory.config.cancel": "Zrušit",
+    "resourcepackdirectory.config.browse": "Otevřít Složku"
+}

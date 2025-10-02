@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "更改資源包資料夾",
+    "resourcepackdirectory.button.reset_folder": "重設為預設",
+    "resourcepackdirectory.message.folder_changed": "資源包資料夾已更改為：%s",
+    "resourcepackdirectory.message.error": "發生錯誤：%s",
+    "resourcepackdirectory.message.folder_opened": "檔案管理器已開啟，請在下方輸入您想要的資源包資料夾路徑",
+    "resourcepackdirectory.message.invalid_path": "無效的資料夾路徑，請確保資料夾存在",
+    "resourcepackdirectory.config.title": "資源包資料夾設定",
+    "resourcepackdirectory.config.description": "請輸入資源包資料夾的完整路徑",
+    "resourcepackdirectory.config.path": "資料夾路徑",
+    "resourcepackdirectory.config.confirm": "確認",
+    "resourcepackdirectory.config.cancel": "取消",
+    "resourcepackdirectory.config.browse": "開啟資料夾"
+}

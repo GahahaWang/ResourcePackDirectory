@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "Wijzig Resource Pack Map",
+    "resourcepackdirectory.button.reset_folder": "Reset naar Standaard",
+    "resourcepackdirectory.message.folder_changed": "Resource pack map gewijzigd naar: %s",
+    "resourcepackdirectory.message.error": "Fout opgetreden: %s",
+    "resourcepackdirectory.message.folder_opened": "Bestandsverkenner geopend, voer hieronder het gewenste resource pack mappad in",
+    "resourcepackdirectory.message.invalid_path": "Ongeldig mappad, zorg ervoor dat de map bestaat",
+    "resourcepackdirectory.config.title": "Resource Pack Map Instellingen",
+    "resourcepackdirectory.config.description": "Voer het volledige pad naar de resource pack map in",
+    "resourcepackdirectory.config.path": "Mappad",
+    "resourcepackdirectory.config.confirm": "Bevestigen",
+    "resourcepackdirectory.config.cancel": "Annuleren",
+    "resourcepackdirectory.config.browse": "Map Openen"
+}

@@ -1,0 +1,14 @@
+{
+    "resourcepackdirectory.button.change_folder": "Alterar Pasta de Pacotes de Recursos",
+    "resourcepackdirectory.button.reset_folder": "Redefinir para Padrão",
+    "resourcepackdirectory.message.folder_changed": "Pasta de pacotes de recursos alterada para: %s",
+    "resourcepackdirectory.message.error": "Erro ocorrido: %s",
+    "resourcepackdirectory.message.folder_opened": "Explorador de arquivos aberto, por favor digite o caminho da pasta de pacotes de recursos desejada abaixo",
+    "resourcepackdirectory.message.invalid_path": "Caminho de pasta inválido, por favor certifique-se de que a pasta existe",
+    "resourcepackdirectory.config.title": "Configurações da Pasta de Pacotes de Recursos",
+    "resourcepackdirectory.config.description": "Por favor digite o caminho completo para a pasta de pacotes de recursos",
+    "resourcepackdirectory.config.path": "Caminho da Pasta",
+    "resourcepackdirectory.config.confirm": "Confirmar",
+    "resourcepackdirectory.config.cancel": "Cancelar",
+    "resourcepackdirectory.config.browse": "Abrir Pasta"
+}
