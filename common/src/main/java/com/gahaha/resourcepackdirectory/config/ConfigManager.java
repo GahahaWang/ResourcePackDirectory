@@ -10,10 +10,10 @@ import java.nio.file.Path;
 public class ConfigManager {
     private static final String CONFIG_FILE_NAME = "resourcepackdirectory.json";
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path CONFIG_DIR = Path.of("./").resolve("config");
+    private static final Path CONFIG_DIR = Path.of("").resolve("config");
     private static final File CONFIG_FILE = CONFIG_DIR.resolve(CONFIG_FILE_NAME).toFile();
 
-    public static final String DEFAULT_PATH = Path.of("./").resolve("resourcepacks").toAbsolutePath().toString();
+    public static final String DEFAULT_PATH = Path.of("").resolve("resourcepacks").toAbsolutePath().toString();
     private static Config config = new Config(DEFAULT_PATH);
 
     public static class Config {

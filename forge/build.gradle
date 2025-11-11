@@ -1,6 +1,6 @@
 buildscript {
     dependencies {
-        classpath "gradle.plugin.com.github.johnrengelman:shadow:7.1.2"
+        classpath "gradle.plugin.com.github.johnrengelman:shadow:7.1.0"
     }
 }
 plugins {
@@ -111,6 +111,16 @@ dependencies {
         exclude group: 'org.lwjgl.lwjgl'
     })
 }
+
+shadowJar {
+    configurations = [project.configurations.shadow]
+    archiveBaseName = "ResourcePackDirectory-all.jar"
+
+    exclude("LICENSE")
+    exclude("LICENSE.txt")
+}
+
+
 
 publishing {
     publications {

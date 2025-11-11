@@ -12,7 +12,6 @@ public class Resourcepackdirectory {
 
     public Resourcepackdirectory() {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::clientSetup);
-        Constants.LOG.info("Hello Forge world!");
         CommonClass.init();
     }
 

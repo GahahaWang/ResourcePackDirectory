@@ -12,6 +12,7 @@ import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.File;
 import java.nio.file.Path;
 
 
@@ -76,7 +77,10 @@ public class ConfigScreen extends Screen{
                 Component.translatable("resourcepackdirectory.config.browse"),
                 button -> {
                     try {
-                        AsyncFileDialogs.openFolderDialog(curPath).thenAccept(selectedPath -> {
+                        String s = curPath;
+                        File f = Path.of(s).toFile();
+                        if(!f.exists() || !f.isDirectory()) s = null;
+                        AsyncFileDialogs.openFolderDialog(s).thenAccept(selectedPath -> {
                             LogUtils.getLogger().info("selectedPath {}", selectedPath);
                             if (selectedPath != null && this.minecraft.screen == this ) {
                                 newPath = selectedPath;

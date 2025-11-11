@@ -18,25 +18,19 @@ public class AsyncFileDialogs {
         return currentSaveOrOpenFileDialog != null;
     }
     private static boolean isInit = false;
-    public static void Init() {
-        if (Minecraft.ON_OSX) {
-            // MacOS needs dialogs to be run from the main thread
-            Minecraft.getInstance().execute(NativeFileDialog::NFD_Init);
-        } else {
-            dialogThread.submit(NativeFileDialog::NFD_Init);
-        }
-        isInit=true;
-    }
 
     public static CompletableFuture<String> openFolderDialog(String defaultPath) {
         if (hasDialog()) return CompletableFuture.completedFuture(null);
-
-        if(!isInit) Init();
 
         currentSaveOrOpenFileDialog = new CompletableFuture<>();
         CompletableFuture<String> future = currentSaveOrOpenFileDialog;
 
         Runnable runnable = () -> {
+            if(!isInit) {
+                LogUtils.getLogger().warn("Start NFD Init");
+                NativeFileDialog.NFD_Init(); isInit = true;
+                LogUtils.getLogger().warn("NFD Inited");
+            }
             try (MemoryStack stack = MemoryStack.stackPush()) {
                 PointerBuffer out = stack.callocPointer(1);
 
@@ -66,7 +60,8 @@ public class AsyncFileDialogs {
             // MacOS needs dialogs to be run from the main thread
             Minecraft.getInstance().submit(runnable);
         } else {
-            dialogThread.submit(runnable);
+            Minecraft.getInstance().submit(runnable);
+            //dialogThread.submit(runnable);
         }
 
         return future;

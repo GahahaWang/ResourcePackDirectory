@@ -1,6 +1,6 @@
 buildscript {
     dependencies {
-        classpath "gradle.plugin.com.github.johnrengelman:shadow:7.1.2"
+        classpath "gradle.plugin.com.github.johnrengelman:shadow:7.1.0"
     }
 }
 
@@ -30,7 +30,7 @@ dependencies {
     annotationProcessor group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
 
     // Native File Dialog
-    String nfdVersion = "org.lwjgl:lwjgl-nfd:3.3.3";
+    String nfdVersion = "org.lwjgl:lwjgl-nfd:3.3.4";
 
     shadow(implementation(nfdVersion) {
         exclude group: 'org.lwjgl'

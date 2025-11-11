@@ -1,6 +1,6 @@
 buildscript {
     dependencies {
-        classpath "gradle.plugin.com.github.johnrengelman:shadow:7.1.2"
+        classpath "gradle.plugin.com.github.johnrengelman:shadow:7.1.0"
     }
 }
 plugins {
@@ -86,4 +86,17 @@ processResources {
     filesMatching("fabric.mod.json") {
         expand "modmenu_version":project.modmenu_version
     }
+}
+
+shadowJar {
+    configurations = [project.configurations.shadow]
+    archiveBaseName = "ResourcePackDirectory-all.jar"
+
+    exclude("LICENSE")
+    exclude("LICENSE.txt")
+}
+
+remapJar {
+    dependsOn(shadowJar)
+    input = shadowJar.getArchiveFile()
 }

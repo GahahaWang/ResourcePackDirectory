@@ -78,3 +78,11 @@ dependencies {
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+shadowJar {
+    configurations = [project.configurations.shadow]
+    archiveBaseName = "ResourcePackDirectory-all.jar"
+
+    exclude("LICENSE")
+    exclude("LICENSE.txt")
+}

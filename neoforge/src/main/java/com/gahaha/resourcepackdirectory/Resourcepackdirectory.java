@@ -10,14 +10,8 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 public class Resourcepackdirectory {
 
     public Resourcepackdirectory(ModContainer container) {
-        // This method is invoked by the NeoForge mod loader when it is ready
-        // to load your mod. You can access NeoForge and Common code in this
-        // project.
-
-        // Use NeoForge to bootstrap the Common mod.
         container.registerExtensionPoint(IConfigScreenFactory.class, (client, parent) ->
                         new ConfigScreen(parent));
-        Constants.LOG.info("Hello NeoForge world!");
         CommonClass.init();
     }
 }
