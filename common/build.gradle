@@ -1,26 +1,9 @@
-buildscript {
-    dependencies {
-        classpath "gradle.plugin.com.github.johnrengelman:shadow:7.1.0"
-    }
-}
-
 plugins {
-    id 'multiloader-common'
-    id 'net.neoforged.moddev'
-    id 'com.github.johnrengelman.shadow' version "7.1.2"
+    id 'com.gradleup.shadow' version "9.2.2"
 }
 
-neoForge {
-    neoFormVersion = neo_form_version
-    // Automatically enable AccessTransformers if the file exists
-    def at = file('src/main/resources/META-INF/accesstransformer.cfg')
-    if (at.exists()) {
-        accessTransformers.add(at.absolutePath)
-    }
-    parchment {
-        minecraftVersion = parchment_minecraft
-        mappingsVersion = parchment_version
-    }
+architectury {
+    common rootProject.enabled_platforms.split(',')
 }
 
 dependencies {
@@ -29,8 +12,12 @@ dependencies {
     compileOnly group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
     annotationProcessor group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
 
+    modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+
+    modImplementation "dev.architectury:architectury:$rootProject.architectury_api_version"
+
     // Native File Dialog
-    String nfdVersion = "org.lwjgl:lwjgl-nfd:3.3.4";
+    String nfdVersion = "org.lwjgl:lwjgl-nfd:3.3.3";
 
     shadow(implementation(nfdVersion) {
         exclude group: 'org.lwjgl'
@@ -61,20 +48,3 @@ dependencies {
         exclude group: 'org.lwjgl.lwjgl'
     })
 }
-
-configurations {
-    commonJava {
-        canBeResolved = false
-        canBeConsumed = true
-    }
-    commonResources {
-        canBeResolved = false
-        canBeConsumed = true
-    }
-}
-
-artifacts {
-    commonJava sourceSets.main.java.sourceDirectories.singleFile
-    commonResources sourceSets.main.resources.sourceDirectories.singleFile
-}
-

@@ -1,34 +1,36 @@
 {
     "schemaVersion": 1,
-    "id": "${mod_id}",
+    "id": "resourcepackdirectory",
     "version": "${version}",
-    "name": "${mod_name}",
-    "description": "${description}",
+    "name": "ResourcePackDirectory",
+    "description": "",
     "authors": [
-        "${mod_author}"
+        "Gahaha"
     ],
     "contact": {
+        "homepage": ""
     },
-    "license": "${license}",
+    "license": "All-Rights-Reserved",
     "icon": "icon.png",
     "environment": "*",
     "entrypoints": {
         "main": [
-            "com.gahaha.resourcepackdirectory.Resourcepackdirectory"
+            "cc.gahaha.resourcepackdirectory.fabric.ResourcePackDirectoryFabric"
+        ],
+        "client": [
+            "cc.gahaha.resourcepackdirectory.fabric.client.ResourcePackDirectoryFabricClient"
         ],
         "modmenu" : [
-            "com.gahaha.resourcepackdirectory.fabric.ModMenu"
+            "cc.gahaha.resourcepackdirectory.fabric.ModMenu"
         ]
     },
     "mixins": [
-        "${mod_id}.mixins.json",
-        "${mod_id}.fabric.mixins.json"
+        "resourcepackdirectory.mixins.json"
     ],
     "depends": {
-        "fabricloader": ">=${fabric_loader_version}",
-        "fabric-api": "*",
-        "minecraft": "~${minecraft_version}",
-        "java": "*"
+        "fabricloader": "*",
+        "minecraft": ">=1.21 <1.21.9",
+        "fabric-api": "*"
     },
     "suggests": {
         "another-mod": "*"
