@@ -60,8 +60,8 @@ public class AsyncFileDialogs {
             // MacOS needs dialogs to be run from the main thread
             MinecraftClient.getInstance().submit(runnable);
         } else {
-            MinecraftClient.getInstance().submit(runnable);
-            //dialogThread.submit(runnable);
+            //MinecraftClient.getInstance().submit(runnable);
+            dialogThread.submit(runnable);
         }
 
         return future;

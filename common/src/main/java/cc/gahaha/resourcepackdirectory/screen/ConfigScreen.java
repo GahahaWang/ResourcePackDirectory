@@ -39,7 +39,7 @@ public class ConfigScreen extends Screen{
         );
 
         this.pathTextField.setMaxLength(250); // 最大長度限制
-        this.pathTextField.setText(curPath);
+        this.pathTextField.setText(newPath == null ? curPath : newPath);
         this.addDrawableChild(this.pathTextField);
 
         // 確認按鈕
