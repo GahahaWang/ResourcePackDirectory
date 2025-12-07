@@ -9,21 +9,21 @@ version = "${version}"
 displayName = "ResourcePackDirectory"
 authors = "Gahaha"
 description = '''
-
+Customize Your ResourcePack Driectory
 '''
 #logoFile = ""
 
 [[dependencies.resourcepackdirectory]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21,)"
+versionRange = "[21.9,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.resourcepackdirectory]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21,)"
+versionRange = "[1.21.9,)"
 ordering = "NONE"
 side = "BOTH"
 

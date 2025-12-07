@@ -3,7 +3,7 @@
     "id": "resourcepackdirectory",
     "version": "${version}",
     "name": "ResourcePackDirectory",
-    "description": "",
+    "description": "Customize Your ResourcePack Driectory",
     "authors": [
         "Gahaha"
     ],
@@ -29,7 +29,7 @@
     ],
     "depends": {
         "fabricloader": "*",
-        "minecraft": ">=1.21 <1.21.9",
+        "minecraft": "~1.21.9",
         "fabric-api": "*"
     },
     "suggests": {

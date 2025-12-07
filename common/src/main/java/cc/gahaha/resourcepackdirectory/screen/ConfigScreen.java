@@ -8,6 +8,7 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.gui.widget.EditBoxWidget;
+import net.minecraft.client.input.KeyInput;
 import net.minecraft.text.Text;
 import org.jetbrains.annotations.NotNull;
 
@@ -28,18 +29,13 @@ public class ConfigScreen extends Screen{
     @Override
     protected void init() {
         // 路徑輸入框 - 使用較寬的尺寸以容納更長的路徑
-        this.pathTextField = new EditBoxWidget(
-                this.textRenderer,
-                this.width / 2 - 200,
-                this.height / 2 - 30,
-                400,
-                30,
-                Text.literal(""),
-                Text.translatable("resourcepackdirectory.config.path")
-        );
+        this.pathTextField = new EditBoxWidget.Builder()
+                .x(this.width / 2 - 200)
+                .y(this.height / 2 - 30)
+                .build(this.textRenderer, 400, 30,Text.translatable("resourcepackdirectory.config.path"));
 
         this.pathTextField.setMaxLength(250); // 最大長度限制
-        this.pathTextField.setText(curPath);
+        this.pathTextField.setText(newPath == null ? curPath : newPath);
         this.addDrawableChild(this.pathTextField);
 
         // 確認按鈕
@@ -130,10 +126,10 @@ public class ConfigScreen extends Screen{
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(KeyInput input) {
         if (this.pathTextField.isFocused()) {
-            return this.pathTextField.keyPressed(keyCode, scanCode, modifiers);
+            return this.pathTextField.keyPressed(input);
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(input);
     }
 }

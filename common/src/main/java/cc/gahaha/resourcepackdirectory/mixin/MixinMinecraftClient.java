@@ -1,5 +1,6 @@
 package cc.gahaha.resourcepackdirectory.mixin;
 
+import cc.gahaha.resourcepackdirectory.Extends.ExtendFileResourcePackProvider;
 import cc.gahaha.resourcepackdirectory.config.ConfigManager;
 import cc.gahaha.resourcepackdirectory.event.PathChangeEvent;
 import net.minecraft.client.MinecraftClient;
@@ -11,8 +12,10 @@ import net.minecraft.util.path.SymlinkFinder;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
+
 import java.io.File;
 import java.nio.file.Path;
+import java.util.Set;
 
 @Mixin(MinecraftClient.class)
 public class MixinMinecraftClient {
@@ -38,6 +41,7 @@ public class MixinMinecraftClient {
     @Shadow
     @Final
     public GameOptions options;
+
     @Unique
     private DefaultClientResourcePackProvider defaultClientResourcePackProvider;
 
@@ -54,11 +58,24 @@ public class MixinMinecraftClient {
         return this.defaultClientResourcePackProvider;
     }
 
+    @Redirect(method = "<init>(Lnet/minecraft/client/RunArgs;)V", at = @At(value = "NEW", target = "net/minecraft/resource/FileResourcePackProvider"))
+    private  FileResourcePackProvider frpp(Path packsDir, ResourceType type, ResourcePackSource source, SymlinkFinder symlinkFinder) {
+        return new ExtendFileResourcePackProvider(packsDir, type, source, symlinkFinder);
+    }
+
     @Unique
     private void setResourcePackDirectory(Path p) {
         resourcePackDir = p;
-        ResourcePackProvider resourcePackProvider = new FileResourcePackProvider(this.resourcePackDir, ResourceType.CLIENT_RESOURCES, ResourcePackSource.NONE, this.symlinkFinder);
-        this.resourcePackManager = new ResourcePackManager(new ResourcePackProvider[]{defaultClientResourcePackProvider, this.serverResourcePackLoader.getPassthroughPackProvider(), resourcePackProvider});
+        ResourcePackProvider resourcePackProvider = new ExtendFileResourcePackProvider(this.resourcePackDir, ResourceType.CLIENT_RESOURCES, ResourcePackSource.NONE, this.symlinkFinder);
+        
+        // Get current providers from the existing ResourcePackManager to preserve all dynamically added providers
+        // This is important for NeoForge's "Mod Resources" pack and other providers added after initialization
+        Set<ResourcePackProvider> currentProviders = ((ResourcePackManagerAccessor) this.resourcePackManager).getProviders();
+        ResourcePackProvider[] updatedProviders = currentProviders.stream()
+                .map(provider -> provider instanceof ExtendFileResourcePackProvider ? resourcePackProvider : provider)
+                .toArray(ResourcePackProvider[]::new);
+
+        this.resourcePackManager = new ResourcePackManager(updatedProviders);
         this.options.refreshResourcePacks(this.resourcePackManager);
     }
 }

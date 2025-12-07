@@ -6,7 +6,8 @@
     "client": [
     ],
     "mixins": [
-        "MixinMinecraftClient"
+        "MixinMinecraftClient",
+        "ResourcePackManagerAccessor"
     ],
     "injectors": {
         "defaultRequire": 1

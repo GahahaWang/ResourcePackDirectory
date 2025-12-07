@@ -2,6 +2,7 @@ package cc.gahaha.resourcepackdirectory;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.util.Util;
 import org.lwjgl.PointerBuffer;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.util.nfd.NativeFileDialog;
@@ -56,12 +57,12 @@ public class AsyncFileDialogs {
             }
         };
 
-        if (MinecraftClient.IS_SYSTEM_MAC) {
+        if (Util.getOperatingSystem() == Util.OperatingSystem.OSX) {
             // MacOS needs dialogs to be run from the main thread
             MinecraftClient.getInstance().submit(runnable);
         } else {
-            MinecraftClient.getInstance().submit(runnable);
-            //dialogThread.submit(runnable);
+            //MinecraftClient.getInstance().submit(runnable);
+            dialogThread.submit(runnable);
         }
 
         return future;
