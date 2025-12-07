@@ -1,4 +1,4 @@
-package cc.gahaha.resourcepackdirectory.Extends;
+package cc.gahaha.resourcepackdirectory.extend;
 
 import net.minecraft.resource.FileResourcePackProvider;
 import net.minecraft.resource.ResourcePackSource;

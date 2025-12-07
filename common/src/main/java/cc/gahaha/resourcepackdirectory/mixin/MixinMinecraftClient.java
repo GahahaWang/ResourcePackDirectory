@@ -1,6 +1,6 @@
 package cc.gahaha.resourcepackdirectory.mixin;
 
-import cc.gahaha.resourcepackdirectory.Extends.ExtendFileResourcePackProvider;
+import cc.gahaha.resourcepackdirectory.extend.ExtendFileResourcePackProvider;
 import cc.gahaha.resourcepackdirectory.config.ConfigManager;
 import cc.gahaha.resourcepackdirectory.event.PathChangeEvent;
 import net.minecraft.client.MinecraftClient;
