@@ -1,6 +1,5 @@
-plugins {
-    id 'com.gradleup.shadow' version "9.2.2"
-}
+apply plugin: 'multiloader-loader'
+apply plugin: 'net.fabricmc.fabric-loom'
 
 repositories {
     maven {
@@ -9,68 +8,67 @@ repositories {
     }
 }
 
-architectury {
-    platformSetupLoomIde()
-    fabric()
+configurations {
+    runtimeClasspath.extendsFrom shadow
 }
 
-configurations {
-    common {
-        canBeResolved = true
-        canBeConsumed = false
+loom {
+    def aw = project(':common').file("src/main/resources/${mod_id}.accesswidener")
+    if (aw.exists()) {
+        accessWidenerPath.set(aw)
     }
-    compileClasspath.extendsFrom common
-    runtimeClasspath.extendsFrom common
-    developmentFabric.extendsFrom common
-
-    // Files in this configuration will be bundled into your mod using the Shadow plugin.
-    // Don't use the `shadow` configuration from the plugin itself as it's meant for excluding files.
-    shadowBundle {
-        canBeResolved = true
-        canBeConsumed = false
+    runs {
+        client {
+            client()
+            setConfigName('Fabric Client')
+            ideConfigGenerated(true)
+            runDir('runs/client')
+        }
+        server {
+            server()
+            setConfigName('Fabric Server')
+            ideConfigGenerated(true)
+            runDir('runs/server')
+        }
     }
 }
 
 dependencies {
-    modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+    minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
+    implementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
 
-    modImplementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
-    modImplementation("com.terraformersmc:modmenu:${project.modmenu_version}")
+    implementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
 
-
-    // modImplementation "dev.architectury:architectury-fabric:$rootProject.architectury_api_version"
-
-    common(project(path: ':common', configuration: 'namedElements')) { transitive false }
-    shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
+    implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
 
     // Native File Dialog
-    String nfdVersion = "org.lwjgl:lwjgl-nfd:3.3.3";
+    String nfdVersion = "org.lwjgl:lwjgl-nfd:${rootProject.nfd_version}";
 
-    shadowBundle(nfdVersion) {
+    shadow(nfdVersion) {
         exclude group: 'org.lwjgl'
         exclude group: 'org.lwjgl.lwjgl'
     }
-    shadowBundle("org.lwjgl:lwjgl-nfd::natives-macos") {
+    shadow("org.lwjgl:lwjgl-nfd::natives-macos") {
         exclude group: 'org.lwjgl'
         exclude group: 'org.lwjgl.lwjgl'
     }
-    shadowBundle("org.lwjgl:lwjgl-nfd::natives-linux") {
+    shadow("org.lwjgl:lwjgl-nfd::natives-linux") {
         exclude group: 'org.lwjgl'
         exclude group: 'org.lwjgl.lwjgl'
     }
-    shadowBundle("org.lwjgl:lwjgl-nfd::natives-windows") {
+    shadow("org.lwjgl:lwjgl-nfd::natives-windows") {
         exclude group: 'org.lwjgl'
         exclude group: 'org.lwjgl.lwjgl'
     }
-    shadowBundle("org.lwjgl:lwjgl-nfd::natives-macos-arm64") {
+    shadow("org.lwjgl:lwjgl-nfd::natives-macos-arm64") {
         exclude group: 'org.lwjgl'
         exclude group: 'org.lwjgl.lwjgl'
     }
-    shadowBundle("org.lwjgl:lwjgl-nfd::natives-linux-arm64") {
+    shadow("org.lwjgl:lwjgl-nfd::natives-linux-arm64") {
         exclude group: 'org.lwjgl'
         exclude group: 'org.lwjgl.lwjgl'
     }
-    shadowBundle("org.lwjgl:lwjgl-nfd::natives-windows-arm64") {
+    shadow("org.lwjgl:lwjgl-nfd::natives-windows-arm64") {
         exclude group: 'org.lwjgl'
         exclude group: 'org.lwjgl.lwjgl'
     }
@@ -78,19 +76,39 @@ dependencies {
 
 processResources {
     inputs.property 'version', project.version
+    inputs.property 'minecraft_version_range_fabric', rootProject.minecraft_version_range_fabric
 
     filesMatching('fabric.mod.json') {
-        expand version: project.version
+        expand([
+                'version': project.version,
+                'minecraft_version_range_fabric': rootProject.minecraft_version_range_fabric
+        ])
+    }
+}
+
+// Implement mcgradleconventions loader attribute
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements', 'includeInternal', 'modCompileClasspath'].each { variant ->
+    configurations.named("$variant") {
+        attributes {
+            attribute(loaderAttribute, 'fabric')
+        }
+    }
+}
+sourceSets.configureEach {
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant->
+        configurations.named("$variant") {
+            attributes {
+                attribute(loaderAttribute, 'fabric')
+            }
+        }
     }
 }
 
 shadowJar {
-    configurations = [project.configurations.shadowBundle]
+    configurations = [project.configurations.shadow]
     archiveClassifier = 'dev-shadow'
     zip64 = true
 }
 
-remapJar {
-    dependsOn(shadowJar)
-    input.set shadowJar.archiveFile
-}
+build.dependsOn shadowJar

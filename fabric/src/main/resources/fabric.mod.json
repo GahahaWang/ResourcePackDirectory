@@ -29,7 +29,7 @@
     ],
     "depends": {
         "fabricloader": "*",
-        "minecraft": "~1.21.9",
+        "minecraft": "${minecraft_version_range_fabric}",
         "fabric-api": "*"
     },
     "suggests": {

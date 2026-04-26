@@ -16,14 +16,14 @@ Customize Your ResourcePack Driectory
 [[dependencies.resourcepackdirectory]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21.9,)"
+versionRange = "${neoforge_version_range}"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.resourcepackdirectory]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21.9,)"
+versionRange = "${minecraft_version_range_neoforge}"
 ordering = "NONE"
 side = "BOTH"
 

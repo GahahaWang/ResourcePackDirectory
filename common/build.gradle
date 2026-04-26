@@ -1,23 +1,44 @@
-plugins {
-    id 'com.gradleup.shadow' version "9.2.2"
-}
+apply plugin: 'multiloader-common'
+apply plugin: 'net.fabricmc.fabric-loom'
 
-architectury {
-    common rootProject.enabled_platforms.split(',')
+configurations {
+    commonJava {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+    commonResources {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+}
+repositories {
+    mavenCentral()
+    // https://docs.gradle.org/current/userguide/declaring_repositories.html#declaring_content_exclusively_found_in_one_repository
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Sponge'
+                url = 'https://repo.spongepowered.org/repository/maven-public'
+            }
+        }
+        filter { includeGroupAndSubgroups('org.spongepowered') }
+    }
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com'
+    }
 }
 
 dependencies {
+    minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
+
     compileOnly group: 'org.spongepowered', name: 'mixin', version: '0.8.5'
     // fabric and neoforge both bundle mixinextras, so it is safe to use it in common
-    compileOnly group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
-    annotationProcessor group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
-
-    modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
-
-    // modImplementation "dev.architectury:architectury:$rootProject.architectury_api_version"
+    compileOnly group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.5.3'
+    annotationProcessor group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.5.3'
 
     // Native File Dialog
-    String nfdVersion = "org.lwjgl:lwjgl-nfd:3.3.3";
+    String nfdVersion = "org.lwjgl:lwjgl-nfd:${rootProject.nfd_version}";
 
     shadow(implementation(nfdVersion) {
         exclude group: 'org.lwjgl'
@@ -47,4 +68,22 @@ dependencies {
         exclude group: 'org.lwjgl'
         exclude group: 'org.lwjgl.lwjgl'
     })
+}
+
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements'].each { variant ->
+    configurations.named("$variant") {
+        attributes {
+            attribute(loaderAttribute, 'common')
+        }
+    }
+}
+sourceSets.configureEach {
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant->
+        configurations.named("$variant") {
+            attributes {
+                attribute(loaderAttribute, 'common')
+            }
+        }
+    }
 }

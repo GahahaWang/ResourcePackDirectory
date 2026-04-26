@@ -4,45 +4,49 @@ import cc.gahaha.resourcepackdirectory.AsyncFileDialogs;
 import cc.gahaha.resourcepackdirectory.config.ConfigManager;
 import cc.gahaha.resourcepackdirectory.event.PathChangeEvent;
 import com.mojang.logging.LogUtils;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.client.gui.widget.EditBoxWidget;
-import net.minecraft.client.input.KeyInput;
-import net.minecraft.text.Text;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
 import java.nio.file.Path;
 
 
-public class ConfigScreen extends Screen{
+public class ConfigScreen extends Screen {
     private final Screen parent;
     private static String curPath = ConfigManager.getResourcepackdirectory(), newPath;
-    private EditBoxWidget pathTextField;
+    private EditBox pathTextField;
 
     public ConfigScreen(Screen parent) {
-        super(Text.translatable("resourcepackdirectory.config.title"));
+        super(Component.translatable("resourcepackdirectory.config.title"));
         this.parent = parent;
     }
 
     @Override
     protected void init() {
         // 路徑輸入框 - 使用較寬的尺寸以容納更長的路徑
-        this.pathTextField = new EditBoxWidget.Builder()
-                .x(this.width / 2 - 200)
-                .y(this.height / 2 - 30)
-                .build(this.textRenderer, 400, 30,Text.translatable("resourcepackdirectory.config.path"));
+        this.pathTextField = new EditBox(
+                this.font,
+                this.width / 2 - 200,
+                this.height / 2 - 20,
+                400,
+                20,
+                Component.translatable("resourcepackdirectory.config.path")
+        );
 
         this.pathTextField.setMaxLength(250); // 最大長度限制
-        this.pathTextField.setText(newPath == null ? curPath : newPath);
-        this.addDrawableChild(this.pathTextField);
+        this.pathTextField.setValue(newPath == null ? curPath : newPath);
+        this.addRenderableWidget(this.pathTextField);
 
         // 確認按鈕
-        ButtonWidget confirmButton = ButtonWidget.builder(
-                Text.translatable("resourcepackdirectory.config.confirm"),
+        Button confirmButton = Button.builder(
+                Component.translatable("resourcepackdirectory.config.confirm"),
                 button -> {
-                    String inputPath = this.pathTextField.getText().trim();
+                    String inputPath = this.pathTextField.getValue().trim();
                     if (!inputPath.isEmpty()) {
                         if(ConfigManager.setResourcepackdirectory(inputPath)) {
                             curPath = inputPath;
@@ -50,26 +54,26 @@ public class ConfigScreen extends Screen{
                             PathChangeEvent.setPath(Path.of(inputPath));
                         }
                     }
-                    this.client.setScreen(this.parent);
+                    this.minecraft.setScreen(this.parent);
                 }
-        ).position(this.width / 2 - 205, this.height / 2 + 10).size(100, 20).build();
-        this.addDrawableChild(confirmButton);
+        ).pos(this.width / 2 - 205, this.height / 2 + 10).size(100, 20).build();
+        this.addRenderableWidget(confirmButton);
 
         // 取消按鈕
-        ButtonWidget cancelButton = ButtonWidget.builder(
-                Text.translatable("resourcepackdirectory.config.cancel"),
+        Button cancelButton = Button.builder(
+                Component.translatable("resourcepackdirectory.config.cancel"),
                 button -> {
-                    pathTextField.setText(curPath);
+                    pathTextField.setValue(curPath);
                     newPath = null;
-                    this.client.setScreen(this.parent);
+                    this.minecraft.setScreen(this.parent);
                 }
-        ).position(this.width / 2 - 100, this.height / 2 + 10).size(100, 20).build();
-        this.addDrawableChild(cancelButton);
+        ).pos(this.width / 2 - 100, this.height / 2 + 10).size(100, 20).build();
+        this.addRenderableWidget(cancelButton);
 
 
         // 瀏覽按鈕
-        ButtonWidget browseButton = ButtonWidget.builder(
-                Text.translatable("resourcepackdirectory.config.browse"),
+        Button browseButton = Button.builder(
+                Component.translatable("resourcepackdirectory.config.browse"),
                 button -> {
                     try {
                         String s = curPath;
@@ -77,36 +81,38 @@ public class ConfigScreen extends Screen{
                         if(!f.exists() || !f.isDirectory()) s = null;
                         AsyncFileDialogs.openFolderDialog(s).thenAccept(selectedPath -> {
                             LogUtils.getLogger().info("selectedPath {}", selectedPath);
-                            if (selectedPath != null && this.client.currentScreen == this ) {
-                                newPath = selectedPath;
-                                this.pathTextField.setText(selectedPath);
-                            }
+                            this.minecraft.submit(() -> {
+                                if (selectedPath != null && this.minecraft.screen == this ) {
+                                    newPath = selectedPath;
+                                    this.pathTextField.setValue(selectedPath);
+                                }
+                            });
                         });
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
                 }
-        ).position(this.width / 2 + 5, this.height / 2 + 10).size(100, 20).build();
-        this.addDrawableChild(browseButton);
+        ).pos(this.width / 2 + 5, this.height / 2 + 10).size(100, 20).build();
+        this.addRenderableWidget(browseButton);
 
         //重置
-        ButtonWidget resetButton = ButtonWidget.builder(
-                Text.translatable("resourcepackdirectory.button.reset_folder"),
+        Button resetButton = Button.builder(
+                Component.translatable("resourcepackdirectory.button.reset_folder"),
                 button -> {
-                    pathTextField.setText(ConfigManager.DEFAULT_PATH);
+                    pathTextField.setValue(ConfigManager.DEFAULT_PATH);
                     newPath = ConfigManager.DEFAULT_PATH;
                     ConfigManager.reset();
                 }
-        ).position(this.width / 2 + 110, this.height / 2 + 10).size(100, 20).build();
-        this.addDrawableChild(resetButton);
+        ).pos(this.width / 2 + 110, this.height / 2 + 10).size(100, 20).build();
+        this.addRenderableWidget(resetButton);
     }
 
     @Override
-    public void render(@NotNull DrawContext context, int mouseX, int mouseY, float delta) {
-        super.render(context, mouseX, mouseY, delta);
+    public void extractRenderState(@NotNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+        super.extractRenderState(context, mouseX, mouseY, delta);
         // 標題
-        context.drawCenteredTextWithShadow(
-                this.textRenderer,
+        context.centeredText(
+                this.font,
                 this.title,
                 this.width / 2,
                 this.height / 2 - 60,
@@ -114,22 +120,22 @@ public class ConfigScreen extends Screen{
         );
 
         // 說明文字
-        context.drawCenteredTextWithShadow(
-                this.textRenderer,
-                Text.translatable("resourcepackdirectory.config.description"),
+        context.centeredText(
+                this.font,
+                Component.translatable("resourcepackdirectory.config.description"),
                 this.width / 2,
                 this.height / 2 - 40,
                 0xAAAAAA
         );
 
-        this.pathTextField.render(context, mouseX, mouseY, delta);
+        this.pathTextField.extractRenderState(context, mouseX, mouseY, delta);
     }
 
     @Override
-    public boolean keyPressed(KeyInput input) {
+    public boolean keyPressed(KeyEvent event) {
         if (this.pathTextField.isFocused()) {
-            return this.pathTextField.keyPressed(input);
+            return this.pathTextField.keyPressed(event);
         }
-        return super.keyPressed(input);
+        return super.keyPressed(event);
     }
 }
