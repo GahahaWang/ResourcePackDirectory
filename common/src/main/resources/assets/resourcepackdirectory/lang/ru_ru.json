@@ -10,5 +10,5 @@
     "resourcepackdirectory.config.path": "Путь к Папке",
     "resourcepackdirectory.config.confirm": "Подтвердить",
     "resourcepackdirectory.config.cancel": "Отмена",
-    "resourcepackdirectory.config.browse": "Открыть Папку"
+    "resourcepackdirectory.config.browse": "Выбрать Папку"
 }

@@ -10,5 +10,5 @@
     "resourcepackdirectory.config.path": "Percorso Cartella",
     "resourcepackdirectory.config.confirm": "Conferma",
     "resourcepackdirectory.config.cancel": "Annulla",
-    "resourcepackdirectory.config.browse": "Apri Cartella"
+    "resourcepackdirectory.config.browse": "Seleziona Cartella"
 }

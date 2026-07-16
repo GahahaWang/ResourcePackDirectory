@@ -7,9 +7,9 @@ import net.minecraft.world.level.validation.DirectoryValidator;
 
 import java.nio.file.Path;
 
-public class ExtendFileResourcePackProvider extends FolderRepositorySource {
+public class ExtendFolderRepositorySource extends FolderRepositorySource {
 
-    public ExtendFileResourcePackProvider(Path folder, PackType packType, PackSource packSource, DirectoryValidator validator) {
+    public ExtendFolderRepositorySource(Path folder, PackType packType, PackSource packSource, DirectoryValidator validator) {
         super(folder, packType, packSource, validator);
     }
 }

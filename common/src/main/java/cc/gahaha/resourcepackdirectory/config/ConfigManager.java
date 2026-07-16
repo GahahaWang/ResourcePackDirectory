@@ -91,6 +91,6 @@ public class ConfigManager {
     private static boolean isValidDirectory(String path) {
         if (path == null || path.isBlank()) return false;
         File dir = Path.of(path).toFile();
-        return dir.exists() && dir.isDirectory();
+        return dir.isDirectory() && dir.exists();
     }
 }

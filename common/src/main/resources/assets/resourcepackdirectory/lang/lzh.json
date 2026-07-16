@@ -10,5 +10,5 @@
     "resourcepackdirectory.config.path": "目錄路徑",
     "resourcepackdirectory.config.confirm": "確認",
     "resourcepackdirectory.config.cancel": "取消",
-    "resourcepackdirectory.config.browse": "開啟目錄"
+    "resourcepackdirectory.config.browse": "選目錄"
 }

@@ -10,5 +10,5 @@
     "resourcepackdirectory.config.path": "Ruta de Carpeta",
     "resourcepackdirectory.config.confirm": "Confirmar",
     "resourcepackdirectory.config.cancel": "Cancelar",
-    "resourcepackdirectory.config.browse": "Abrir Carpeta"
+    "resourcepackdirectory.config.browse": "Seleccionar Carpeta"
 }

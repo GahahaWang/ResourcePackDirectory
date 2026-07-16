@@ -14,14 +14,11 @@
     "icon": "icon.png",
     "environment": "*",
     "entrypoints": {
-        "main": [
-            "cc.gahaha.resourcepackdirectory.fabric.ResourcePackDirectoryFabric"
-        ],
         "client": [
             "cc.gahaha.resourcepackdirectory.fabric.client.ResourcePackDirectoryFabricClient"
         ],
         "modmenu" : [
-            "cc.gahaha.resourcepackdirectory.fabric.ModMenu"
+            "cc.gahaha.resourcepackdirectory.fabric.client.ModMenu"
         ]
     },
     "mixins": [

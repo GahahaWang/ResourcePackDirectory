@@ -10,5 +10,5 @@
     "resourcepackdirectory.config.path": "Chemin du Dossier",
     "resourcepackdirectory.config.confirm": "Confirmer",
     "resourcepackdirectory.config.cancel": "Annuler",
-    "resourcepackdirectory.config.browse": "Ouvrir le Dossier"
+    "resourcepackdirectory.config.browse": "Sélectionner le Dossier"
 }

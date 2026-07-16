@@ -10,50 +10,55 @@ import org.lwjgl.util.nfd.NativeFileDialog;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class AsyncFileDialogs {
 
-    private static CompletableFuture<String> currentSaveOrOpenFileDialog = null;
-    private static final ExecutorService dialogThread = Executors.newSingleThreadExecutor();
-    public static boolean hasDialog() {
-        return currentSaveOrOpenFileDialog != null;
-    }
-    private static boolean isInit = false;
+    private static final AtomicBoolean dialogOpen = new AtomicBoolean(false);
+    private static volatile boolean isInit = false;
+
+    private static final ExecutorService dialogThread = Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "NFD-Dialog-Thread");
+        t.setDaemon(true);
+        return t;
+    });
 
     public static CompletableFuture<String> openFolderDialog(String defaultPath) {
-        if (hasDialog()) return CompletableFuture.completedFuture(null);
+        // 原子上鎖：只有從 false -> true 成功的那條執行緒能繼續，其餘直接返回
+        if (!dialogOpen.compareAndSet(false, true)) {
+            return CompletableFuture.completedFuture(null);
+        }
 
-        currentSaveOrOpenFileDialog = new CompletableFuture<>();
-        CompletableFuture<String> future = currentSaveOrOpenFileDialog;
+        CompletableFuture<String> future = new CompletableFuture<>();
 
         Runnable runnable = () -> {
-            if(!isInit) {
-                LogUtils.getLogger().warn("Start NFD Init");
-                NativeFileDialog.NFD_Init(); isInit = true;
-                LogUtils.getLogger().warn("NFD Inited");
-            }
-            try (MemoryStack stack = MemoryStack.stackPush()) {
-                PointerBuffer out = stack.callocPointer(1);
+            String resultPath = null;
+            try {
+                if (!isInit) {
+                    LogUtils.getLogger().warn("Start NFD Init");
+                    NativeFileDialog.NFD_Init();
+                    isInit = true;
+                    LogUtils.getLogger().warn("NFD Inited");
+                }
 
-                int result = NativeFileDialog.NFD_PickFolder(out, filter(defaultPath));
+                try (MemoryStack stack = MemoryStack.stackPush()) {
+                    PointerBuffer out = stack.callocPointer(1);
 
-                if (result != NativeFileDialog.NFD_OKAY) {
-                    LogUtils.getLogger().warn("Not OK");
-                    currentSaveOrOpenFileDialog.complete(null);
-                    currentSaveOrOpenFileDialog = null;
-                } else {
-                    LogUtils.getLogger().warn("OK");
-                    currentSaveOrOpenFileDialog.complete(out.getStringUTF8(0));
-                    currentSaveOrOpenFileDialog = null;
-                    NativeFileDialog.NFD_FreePath(out.get(0));
+                    int result = NativeFileDialog.NFD_PickFolder(out, filter(defaultPath));
+
+                    if (result != NativeFileDialog.NFD_OKAY) {
+                        LogUtils.getLogger().warn("Not OK");
+                    } else {
+                        LogUtils.getLogger().warn("OK");
+                        resultPath = out.getStringUTF8(0);
+                        NativeFileDialog.NFD_FreePath(out.get(0));
+                    }
                 }
             } catch (Throwable t) {
                 t.printStackTrace();
             } finally {
-                if (currentSaveOrOpenFileDialog != null) {
-                    currentSaveOrOpenFileDialog.complete(null);
-                    currentSaveOrOpenFileDialog = null;
-                }
+                dialogOpen.set(false);   // 解鎖
+                future.complete(resultPath);
             }
         };
 
@@ -61,7 +66,6 @@ public class AsyncFileDialogs {
             // MacOS needs dialogs to be run from the main thread
             Minecraft.getInstance().submit(runnable);
         } else {
-            //Minecraft.getInstance().submit(runnable);
             dialogThread.submit(runnable);
         }
 

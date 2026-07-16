@@ -10,5 +10,5 @@
     "resourcepackdirectory.config.path": "Ordnerpfad",
     "resourcepackdirectory.config.confirm": "Bestätigen",
     "resourcepackdirectory.config.cancel": "Abbrechen",
-    "resourcepackdirectory.config.browse": "Ordner Öffnen"
+    "resourcepackdirectory.config.browse": "Ordner Auswählen"
 }

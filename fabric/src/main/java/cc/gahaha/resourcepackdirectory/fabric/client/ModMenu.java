@@ -1,4 +1,4 @@
-package cc.gahaha.resourcepackdirectory.fabric;
+package cc.gahaha.resourcepackdirectory.fabric.client;
 
 import cc.gahaha.resourcepackdirectory.screen.ConfigScreen;
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;

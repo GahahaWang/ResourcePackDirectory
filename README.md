@@ -5,25 +5,13 @@ A multi-platform mod that allows you to customize the location of your Minecraft
 ## 🎯 Features
 
 - **Custom Resource Pack Directory**: Place your resource packs anywhere you want
-- **Cross-Platform Support**: Compatible with Fabric, NeoForge, and Forge
 - **Easy Configuration**: Simple in-game settings interface for directory management
-- **Real-time Application**: Change directory location without restarting the game
+- **Hot Change**: Change directory location without restarting the game
 
 ## 📋 Requirements
-
-- **Minecraft Version**: 1.21
-- **Java Version**: 21 or higher
 - **Supported Mod Loaders**:
   - Fabric
   - NeoForge
-  - Forge
-
-## 🚀 Installation
-
-1. Ensure you have installed a supported mod loader (Fabric/NeoForge/Forge)
-2. Download the mod version corresponding to your mod loader
-3. Place the mod file in your `mods` folder
-4. Launch the game
 
 ## ⚙️ Usage
 
@@ -38,16 +26,6 @@ A multi-platform mod that allows you to customize the location of your Minecraft
    - **Reset Button**: Restore to default directory (`./resourcepacks/`)
    - **Confirm**: Apply changes
    - **Cancel**: Discard changes
-
-### Through Configuration File
-
-Configuration file location: `config/resourcepackdirectory.json`
-
-```json
-{
-  "resourcepackdirectory": "./resourcepacks/"
-}
-```
 
 ## 📄 License
 

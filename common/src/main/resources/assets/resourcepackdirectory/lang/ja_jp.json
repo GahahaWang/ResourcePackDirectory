@@ -10,5 +10,5 @@
     "resourcepackdirectory.config.path": "フォルダパス",
     "resourcepackdirectory.config.confirm": "確認",
     "resourcepackdirectory.config.cancel": "キャンセル",
-    "resourcepackdirectory.config.browse": "フォルダを開く"
+    "resourcepackdirectory.config.browse": "フォルダを選択"
 }

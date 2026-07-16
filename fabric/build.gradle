@@ -40,38 +40,6 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
 
     implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
-
-    // Native File Dialog
-    String nfdVersion = "org.lwjgl:lwjgl-nfd:${rootProject.nfd_version}";
-
-    shadow(nfdVersion) {
-        exclude group: 'org.lwjgl'
-        exclude group: 'org.lwjgl.lwjgl'
-    }
-    shadow("org.lwjgl:lwjgl-nfd::natives-macos") {
-        exclude group: 'org.lwjgl'
-        exclude group: 'org.lwjgl.lwjgl'
-    }
-    shadow("org.lwjgl:lwjgl-nfd::natives-linux") {
-        exclude group: 'org.lwjgl'
-        exclude group: 'org.lwjgl.lwjgl'
-    }
-    shadow("org.lwjgl:lwjgl-nfd::natives-windows") {
-        exclude group: 'org.lwjgl'
-        exclude group: 'org.lwjgl.lwjgl'
-    }
-    shadow("org.lwjgl:lwjgl-nfd::natives-macos-arm64") {
-        exclude group: 'org.lwjgl'
-        exclude group: 'org.lwjgl.lwjgl'
-    }
-    shadow("org.lwjgl:lwjgl-nfd::natives-linux-arm64") {
-        exclude group: 'org.lwjgl'
-        exclude group: 'org.lwjgl.lwjgl'
-    }
-    shadow("org.lwjgl:lwjgl-nfd::natives-windows-arm64") {
-        exclude group: 'org.lwjgl'
-        exclude group: 'org.lwjgl.lwjgl'
-    }
 }
 
 processResources {
@@ -105,10 +73,4 @@ sourceSets.configureEach {
     }
 }
 
-shadowJar {
-    configurations = [project.configurations.shadow]
-    archiveClassifier = 'dev-shadow'
-    zip64 = true
-}
-
-build.dependsOn shadowJar
+assemble.dependsOn shadowJar

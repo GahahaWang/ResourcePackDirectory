@@ -10,5 +10,5 @@
     "resourcepackdirectory.config.path": "Caminho da Pasta",
     "resourcepackdirectory.config.confirm": "Confirmar",
     "resourcepackdirectory.config.cancel": "Cancelar",
-    "resourcepackdirectory.config.browse": "Abrir Pasta"
+    "resourcepackdirectory.config.browse": "Selecionar Pasta"
 }

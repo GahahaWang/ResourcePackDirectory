@@ -14,11 +14,49 @@ allprojects {
 
 subprojects {
     apply plugin: 'maven-publish'
+    apply plugin: 'java-library'
     apply plugin: 'com.gradleup.shadow'
 
     tasks.withType(JavaCompile).configureEach {
         it.options.release = 25
     }
+    dependencies {
+        // Native File Dialog
+        String nfdVersion = "org.lwjgl:lwjgl-nfd:${rootProject.nfd_version}";
+
+        shadow(implementation(nfdVersion) {
+            exclude group: 'org.lwjgl'
+            exclude group: 'org.lwjgl.lwjgl'
+        })
+        shadow(api("org.lwjgl:lwjgl-nfd::natives-macos") {
+            exclude group: 'org.lwjgl'
+            exclude group: 'org.lwjgl.lwjgl'
+        })
+        shadow(api("org.lwjgl:lwjgl-nfd::natives-linux") {
+            exclude group: 'org.lwjgl'
+            exclude group: 'org.lwjgl.lwjgl'
+        })
+        shadow(api("org.lwjgl:lwjgl-nfd::natives-windows") {
+            exclude group: 'org.lwjgl'
+            exclude group: 'org.lwjgl.lwjgl'
+        })
+        shadow(api("org.lwjgl:lwjgl-nfd::natives-macos-arm64") {
+            exclude group: 'org.lwjgl'
+            exclude group: 'org.lwjgl.lwjgl'
+        })
+        shadow(api("org.lwjgl:lwjgl-nfd::natives-linux-arm64") {
+            exclude group: 'org.lwjgl'
+            exclude group: 'org.lwjgl.lwjgl'
+        })
+        shadow(api("org.lwjgl:lwjgl-nfd::natives-windows-arm64") {
+            exclude group: 'org.lwjgl'
+            exclude group: 'org.lwjgl.lwjgl'
+        })
+    }
+    shadowJar {
+        configurations = [project.configurations.shadow]
+    }
+
 }
 
 tasks.register('mergeLoaderJars', Jar) {
@@ -35,9 +73,8 @@ tasks.register('mergeLoaderJars', Jar) {
 
     archiveFileName = "${rootProject.archives_name}-multiloader-${rootProject.version}.jar"
     destinationDirectory = layout.buildDirectory.dir('libs')
-
-    from { zipTree(fabricJar.get().archiveFile) }
-    from { zipTree(neoforgeJar.get().archiveFile) }
+    from(zipTree(fabricJar.flatMap { it.archiveFile }))
+    from(zipTree(neoforgeJar.flatMap { it.archiveFile }))
 }
 
 tasks.named('assemble') {

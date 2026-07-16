@@ -4,10 +4,10 @@
     "compatibilityLevel": "JAVA_25",
     "minVersion": "0.8",
     "client": [
-    ],
-    "mixins": [
         "MixinMinecraftClient",
         "ResourcePackManagerAccessor"
+    ],
+    "mixins": [
     ],
     "injectors": {
         "defaultRequire": 1

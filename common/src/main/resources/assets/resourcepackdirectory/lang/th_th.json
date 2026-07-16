@@ -10,5 +10,5 @@
     "resourcepackdirectory.config.path": "เส้นทางโฟลเดอร์",
     "resourcepackdirectory.config.confirm": "ยืนยัน",
     "resourcepackdirectory.config.cancel": "ยกเลิก",
-    "resourcepackdirectory.config.browse": "เปิดโฟลเดอร์"
+    "resourcepackdirectory.config.browse": "เลือกโฟลเดอร์"
 }

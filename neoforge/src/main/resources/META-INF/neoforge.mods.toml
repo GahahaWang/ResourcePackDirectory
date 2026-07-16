@@ -11,7 +11,7 @@ authors = "Gahaha"
 description = '''
 Customize Your ResourcePack Driectory
 '''
-#logoFile = ""
+logoFile = "icon.png"
 
 [[dependencies.resourcepackdirectory]]
 modId = "neoforge"
