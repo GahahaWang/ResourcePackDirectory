@@ -146,8 +146,8 @@ public class ConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(context, mouseX, mouseY, delta);
+    public void extractRenderState(@NotNull GuiGraphicsExtractor context) {
+        super.extractRenderState(context);
         // 標題
         context.centeredText(
                 this.font,
@@ -166,7 +166,7 @@ public class ConfigScreen extends Screen {
                 0xFFAAAAAA
         );
 
-        this.pathTextField.extractRenderState(context, mouseX, mouseY, delta);
+        this.pathTextField.extractRenderState(context);
     }
 
     @Override
